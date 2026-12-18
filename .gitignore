@@ -1,0 +1,26 @@
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Passwords and credentials
+passwords.txt
+*.pem
+*.key
+
+# IDE files
+.vscode/
+
+# System files
+.DS_Store
+Thumbs.db

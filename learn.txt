@@ -1,0 +1,32 @@
+venv-virtual environment - Reduces version conflict
+if project a needs flask 1 and project b needs flask 2
+without venv- both project will share same flask environment 
+with env- both will get separate flask environment
+virtual environment is an isolated box of your project
+
+
+ALL REQUIREMENTS-
+pip install flask sqlalchemy pymsql openai PyPDF2 python-docx
+
+USES- 
+flask- to create web application 
+sqlalchemy-database handling
+pymsql-to connect with tidedb
+openai- ai integration
+PyPDF2- to read resume
+python-docx- to read doc file
+
+CREATE environment
+- python -m venv venv
+
+ACTIVATE environment
+- .\venv\Scripts\Activate.ps1 (In powershell)
+- source venv/bin/activate(In Linux or macOS shell)
+
+STEP 1- setup 
+STEP 2- database connection
+
+WHY TiDB-
+Handle large scale data 
+Handle traffic
+Prevents app from crashing (Grows with app)
