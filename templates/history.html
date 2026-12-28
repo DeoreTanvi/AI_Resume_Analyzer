@@ -1,6 +1,8 @@
 {% extends 'base.html' %}
 {% block content %}
 <h2>Your History</h2>
+
+<!-- Loop over each saved report dictionary passed from /history -->
 {% for r in reports %}
 <div class="card">
     <p><strong>Resume preview:</strong></p>
@@ -9,31 +11,36 @@
     <hr>
     <h3>Skills</h3>
     <ul>
-        {% for s in result.get("skills", [])%}
-        <li> {{ s }}</li>
+        {% for s in r.result.get("skills", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
 
     <h3>Missing Skills</h3>
     <ul>
-        {% for s in result.get("missing_skills", [])%}
-        <li> {{ s }}</li>
+        {% for s in r.result.get("missing_skills", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
+
     <h3>Roadmap</h3>
     <ul>
-        {% for s in result.get("Roadmap", [])%}
-        <li> {{ s }}</li>
+        {% for s in (r.result.get("roadmap") or r.result.get("Roadmap", [])) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
+
     <h3>Interview Questions List</h3>
     <ul>
-        {% for s in result.get("interview_questions", [])%}
-        <li> {{ s }}</li>
+        {% for s in r.result.get("interview_questions", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
-
-
+</div>
+{% else %}
+<!-- Shown when the user hasn't run any resume analyses yet -->
+<div class="card">
+    <p>No analysis history yet. Go to the <a href="/dashboard">Dashboard</a> to analyze a resume.</p>
 </div>
 {% endfor %}
 

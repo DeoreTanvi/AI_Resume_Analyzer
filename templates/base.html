@@ -5,12 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Career Copilot</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- Load static/style.css using Flask's url_for helper -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
+    <!-- Shared navigation header shown across all pages -->
     <header>
         <div class="container">
+            <h1>AI Career Copilot</h1>
             <nav>
                 <a href="/history">History</a>
                 <a href="/dashboard">Dashboard</a>
@@ -18,9 +21,12 @@
             </nav>
         </div>
     </header>
+
+    <!-- Child templates (login, signup, dashboard, history) inject content here -->
     <main class="container">
         {% block content %} {% endblock %}
     </main>
+
     <footer>
         <p>@2026 AI CAREER COPILOT</p>
     </footer>

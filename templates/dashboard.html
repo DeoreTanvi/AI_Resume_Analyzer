@@ -1,48 +1,54 @@
 {% extends 'base.html' %}
 {% block content %}
 
+<h2>Welcome {{ user }}</h2>
 
-<h2>Welcome {{user}}</h2>
-
+<!-- Resume upload / paste form -->
 <div class="card">
     <h3>Resume Analyzer</h3>
 
+    <!-- enctype="multipart/form-data" is required to upload PDF/DOCX files -->
     <form method="POST" enctype="multipart/form-data">
-        <textarea name="resume" placeholder="Paste your resume(optional)"></textarea>
-        <p>Or upload file:</p>
-        <input type="file" name="file">
-        <input name="role" placeholder="What do you want to become (eg. Backend engineer)">
+        <textarea name="resume" placeholder="Paste your resume (optional)"></textarea>
+        <p>Or upload file (.pdf or .docx):</p>
+        <input type="file" name="file" accept=".pdf,.docx">
+        <input type="text" name="role" placeholder="What do you want to become (e.g., Backend engineer)" required>
         <button type="submit">Analyze</button>
     </form>
 </div>
-<div class="red">
+
+<!-- Render AI analysis results only after a POST submission -->
+{% if result %}
+<div class="card">
     {% if result.error %}
-    <p style="color: red;">Error: {{result.error}}</p>
+    <p class="error-msg">Error: {{ result.error }}</p>
     {% endif %}
 
     <h3>Skills</h3>
     <ul>
-        {% for s in result.get("skills", [])%}
-        <li> {{ s }}</li>
+        {% for s in result.get("skills", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
 
     <h3>Missing Skills</h3>
     <ul>
-        {% for s in result.get("missing_skills", [])%}
-        <li> {{ s }}</li>
+        {% for s in result.get("missing_skills", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
+
     <h3>Roadmap</h3>
     <ul>
-        {% for s in result.get("Roadmap", [])%}
-        <li> {{ s }}</li>
+        {% for s in (result.get("roadmap") or result.get("Roadmap", [])) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
+
     <h3>Interview Questions List</h3>
     <ul>
-        {% for s in result.get("interview_questions", [])%}
-        <li> {{ s }}</li>
+        {% for s in result.get("interview_questions", []) %}
+        <li>{{ s }}</li>
         {% endfor %}
     </ul>
 </div>

@@ -7,14 +7,21 @@
         <p class="sub-text">
             Start your AI career Journey
         </p>
+
+        <!-- Display validation/duplicate-account error if signup fails -->
+        {% if error %}
+        <p class="error-msg">{{ error }}</p>
+        {% endif %}
+
+        <!-- Submits new user details to POST /signup -->
         <form method="POST">
             <input type="email" name="email" placeholder="Enter your email" required>
-            <input type="password" name="password" placeholder="Create a placeholder" required>
-            <p class="sub-text"> Use at least 6 characters</p>
-            <button type="Submit">Sign-up</button>
+            <input type="password" name="password" placeholder="Create a password" minlength="6" required>
+            <p class="sub-text">Use at least 6 characters</p>
+            <button type="submit">Sign-up</button>
         </form>
         <p class="switch-auth">
-            Already have an account? <a href="login">Login</a>
+            Already have an account? <a href="/login">Login</a>
         </p>
     </div>
 </div>
