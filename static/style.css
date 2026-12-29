@@ -1,225 +1,294 @@
 /* ============================================================
-   Global page styles (sets font, background, and base text)
+   Global page styles (typography, sticky footer layout, colors)
    ============================================================ */
-body {
-    margin: 0;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    background: #f5f7fb;
-    color: #1a1a1a;
+* {
+    box-sizing: border-box;
 }
 
-/* Centered container for Login & Signup pages */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+    line-height: 1.6;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+/* Main content grows to push footer cleanly to the bottom */
+main {
+    flex: 1;
+    margin-top: 36px;
+    margin-bottom: 40px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   Header & Navigation Bar (Flexbox keeps items vertically aligned)
+   ============================================================ */
+header {
+    background: #0f172a;
+    color: white;
+    padding: 16px 0;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Highlight the active page link in the navbar */
+nav a.active {
+    color: white;
+    background: #2563eb;
+}
+
+nav a.logout-link:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fecaca;
+}
+
+/* ============================================================
+   Auth Pages (Login & Signup)
+   ============================================================ */
 .auth-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 60px;
+    margin-top: 48px;
 }
 
-/* White card holding the login/signup form */
 .auth-card {
-    width: 400px;
+    width: 100%;
+    max-width: 420px;
     background: white;
-    padding: 35px;
+    padding: 36px;
     border-radius: 16px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.08);
 }
 
 .auth-card h2 {
     margin-top: 0;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
+    font-size: 24px;
 }
 
-/* Muted helper subtitle under headings */
 .sub-text {
-    color: #666;
+    color: #64748b;
     font-size: 14px;
-    margin-bottom: 20px;
+    margin-top: 0;
+    margin-bottom: 18px;
 }
 
-/* Inputs inside login/signup cards */
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
 .auth-card input {
     width: 100%;
-    padding: 12px;
-    margin-top: 12px;
+    padding: 12px 14px;
     border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid #cbd5e1;
     font-size: 14px;
     transition: 0.2s;
-    box-sizing: border-box;
 }
 
-/* Highlight input border in blue when user clicks into it */
 .auth-card input:focus {
     border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     outline: none;
 }
 
-/* Primary submit button inside login/signup cards */
 .auth-card button {
     width: 100%;
-    margin-top: 18px;
-    padding: 12px;
-    background: #1e293b;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-weight: 500;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.2s;
+    margin-top: 20px;
 }
 
-.auth-card button:hover {
-    background: #2563eb;
-}
-
-/* Links under auth forms ("Forgot password?", "Sign Up", "Login") */
 .auth-link {
-    margin-top: 12px;
+    margin-top: 14px;
     text-align: center;
 }
 
-.auth-link a {
+.auth-link a,
+.switch-auth a {
     font-size: 13px;
     color: #2563eb;
     text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-link a:hover,
+.switch-auth a:hover {
+    text-decoration: underline;
 }
 
 .switch-auth {
     margin-top: 16px;
     font-size: 14px;
     text-align: center;
-}
-
-.switch-auth a {
-    color: #2563eb;
-    text-decoration: none;
+    color: #475569;
 }
 
 /* ============================================================
-   Layout container, Header & Navigation Bar
+   Page Headers, Cards, and Forms (Dashboard & History)
    ============================================================ */
-.container {
-    width: 85%;
-    max-width: 1000px;
-    margin: 0 auto;
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
 }
 
-/* Top dark navigation bar */
-header {
-    background: #1e293b;
-    color: white;
-    padding: 18px 0;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+.page-header h2 {
+    margin: 0 0 4px 0;
+    font-size: 26px;
 }
 
-/* Clear floats inside the header container */
-header .container::after {
-    content: "";
-    display: table;
-    clear: both;
-}
-
-header h1 {
-    display: inline;
-    font-size: 22px;
-    font-weight: 600;
+.page-subtitle {
     margin: 0;
-}
-
-/* Right-aligned navigation links */
-nav {
-    float: right;
-    margin-top: 4px;
-}
-
-nav a {
-    color: #cbd5f5;
-    margin-left: 20px;
-    text-decoration: none;
+    color: #64748b;
     font-size: 14px;
-    transition: 0.2s;
 }
 
-nav a:hover {
-    color: white;
-}
-
-/* ============================================================
-   Main content area, Cards, and Form controls (Dashboard & History)
-   ============================================================ */
-main {
-    margin-top: 40px;
-}
-
-/* Reusable white card with subtle lift on hover */
 .card {
     background: white;
-    padding: 25px;
+    padding: 26px;
     border-radius: 14px;
-    margin-bottom: 25px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-    transition: 0.2s ease;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
     transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
 }
 
-h2 {
-    margin-bottom: 20px;
-}
-
-h3 {
-    margin-top: 20px;
-    margin-bottom: 10px;
+.card h3 {
+    margin-top: 0;
+    margin-bottom: 12px;
     font-size: 18px;
+    color: #0f172a;
 }
 
-/* Resume paste textarea */
+.section-title {
+    margin-top: 22px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
 textarea {
     width: 100%;
-    min-height: 120px;
-    padding: 12px;
+    min-height: 130px;
+    padding: 12px 14px;
     border-radius: 8px;
-    border: 1px solid #ddd;
-    margin-top: 10px;
+    border: 1px solid #cbd5e1;
     font-size: 14px;
     font-family: inherit;
-    box-sizing: border-box;
+    line-height: 1.5;
+    resize: vertical;
+    transition: 0.2s;
 }
 
-/* File upload and text inputs */
-input[type="file"],
-input[type="text"] {
+textarea:focus,
+input[name="role"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    outline: none;
+}
+
+.file-upload-box {
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 10px;
+    padding: 14px;
+    background: #f8fafc;
+    margin-top: 6px;
+}
+
+input[type="file"] {
     width: 100%;
-    margin-top: 10px;
-    padding: 10px;
-    box-sizing: border-box;
+    font-size: 14px;
+    color: #475569;
 }
 
-/* Target role input box on dashboard */
 input[name="role"] {
     width: 100%;
-    margin-top: 15px;
-    padding: 12px;
+    padding: 12px 14px;
     border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid #cbd5e1;
     font-size: 14px;
-    box-sizing: border-box;
+    transition: 0.2s;
 }
 
-/* General buttons (Analyze button, etc.) */
-button {
-    margin-top: 15px;
+button,
+.btn-secondary {
+    display: inline-block;
+    margin-top: 18px;
     padding: 12px 24px;
-    background: #1e293b;
+    background: #0f172a;
     color: white;
     border: none;
     border-radius: 8px;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
     transition: 0.2s;
 }
 
@@ -227,29 +296,179 @@ button:hover {
     background: #2563eb;
 }
 
-/* Bullet lists for Skills, Missing Skills, Roadmap, and Interview Questions */
-ul {
-    padding-left: 18px;
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
 }
 
-li {
-    margin-bottom: 6px;
+.btn-secondary {
+    margin-top: 0;
+    background: white;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    padding: 9px 16px;
 }
 
-/* Error message banner */
-.error-msg {
-    color: #dc2626;
+.btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+/* ============================================================
+   Dashboard Summary Stats & Skill Badges
+   ============================================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-top: 4px;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+/* Pill badges for Skills & Missing Skills */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tag {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.tag-green {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.tag-amber {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+/* Clean lists for Roadmap & Interview Questions */
+.clean-list {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.clean-list li {
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+/* ============================================================
+   History Section (clean alignment, no letter gaps)
+   ============================================================ */
+.history-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.resume-preview {
+    background: #f8fafc;
+    border-left: 3px solid #2563eb;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
     font-size: 14px;
-    margin-top: 10px;
+    color: #334155;
+    line-height: 1.6;
+    text-align: left;
+    letter-spacing: normal;
+    word-spacing: normal;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    margin: 0 0 18px 0;
+}
+
+.results-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Error alert banner */
+.error-msg {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.muted-text {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
 }
 
 /* ============================================================
    Footer
    ============================================================ */
 footer {
-    margin-top: 60px;
     padding: 20px;
     text-align: center;
-    background: #e5e7eb;
-    font-size: 14px;
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 13px;
+}
+
+footer p {
+    margin: 0;
 }

@@ -1,46 +1,85 @@
 {% extends 'base.html' %}
 {% block content %}
-<h2>Your History</h2>
+
+<div class="page-header">
+    <div>
+        <h2>Your Analysis History</h2>
+        <p class="page-subtitle">{{ reports | length }} saved report{{ '' if (reports | length) == 1 else 's' }}</p>
+    </div>
+    <a href="/dashboard" class="btn-secondary">+ New Analysis</a>
+</div>
 
 <!-- Loop over each saved report dictionary passed from /history -->
 {% for r in reports %}
+{% set skills = r.result.get("skills", []) %}
+{% set missing = r.result.get("missing_skills", []) %}
+{% set roadmap = r.result.get("roadmap") or r.result.get("Roadmap", []) %}
+{% set questions = r.result.get("interview_questions", []) %}
+
 <div class="card">
-    <p><strong>Resume preview:</strong></p>
-    <p>{{ r.resume[:150] }}</p>
+    <div class="history-card-header">
+        <strong>Report #{{ loop.revindex }}</strong>
+        <span class="badge">{{ skills | length }} Skills · {{ missing | length }} Gaps</span>
+    </div>
 
-    <hr>
-    <h3>Skills</h3>
-    <ul>
-        {% for s in r.result.get("skills", []) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+    <h4 class="section-title" style="margin-top: 0;">Resume Preview</h4>
+    <!-- Cleaned single-line preview with explicit left-aligned normal spacing -->
+    <p class="resume-preview">{{ r.resume[:220] }}{% if r.resume | length > 220 %}...{% endif %}</p>
 
-    <h3>Missing Skills</h3>
-    <ul>
-        {% for s in r.result.get("missing_skills", []) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+    <div class="two-col-grid">
+        <div>
+            <h4 class="section-title">Skills</h4>
+            {% if skills %}
+                <ul class="tag-list">
+                    {% for s in skills %}
+                    <li class="tag tag-green">{{ s }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted-text">None listed</p>
+            {% endif %}
+        </div>
 
-    <h3>Roadmap</h3>
-    <ul>
-        {% for s in (r.result.get("roadmap") or r.result.get("Roadmap", [])) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+        <div>
+            <h4 class="section-title">Missing Skills</h4>
+            {% if missing %}
+                <ul class="tag-list">
+                    {% for s in missing %}
+                    <li class="tag tag-amber">{{ s }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="muted-text">None listed</p>
+            {% endif %}
+        </div>
+    </div>
 
-    <h3>Interview Questions List</h3>
-    <ul>
-        {% for s in r.result.get("interview_questions", []) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
+    <h4 class="section-title">Roadmap</h4>
+    {% if roadmap %}
+        <ol class="clean-list">
+            {% for s in roadmap %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p class="muted-text">None listed</p>
+    {% endif %}
+
+    <h4 class="section-title">Interview Questions</h4>
+    {% if questions %}
+        <ul class="clean-list">
+            {% for s in questions %}
+            <li>{{ s }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="muted-text">None listed</p>
+    {% endif %}
 </div>
 {% else %}
 <!-- Shown when the user hasn't run any resume analyses yet -->
 <div class="card">
-    <p>No analysis history yet. Go to the <a href="/dashboard">Dashboard</a> to analyze a resume.</p>
+    <p class="muted-text">No analysis history yet. Go to the <a href="/dashboard">Dashboard</a> to analyze a resume.</p>
 </div>
 {% endfor %}
 

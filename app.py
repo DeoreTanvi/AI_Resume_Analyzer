@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import PyPDF2
 import docx
 from flask import Flask, redirect, render_template, request, session, url_for
@@ -14,6 +15,20 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY", "secret123")
 
 # Step 2: Ensure all database tables (users, reports) exist in TiDB before handling requests
 Base.metadata.create_all(bind=engine)
+
+
+# Helper: Clean up PDF extraction artifacts (extra spaces/newlines) for neat preview display
+def _clean_resume_preview(text):
+    if not text:
+        return ""
+    # Collapse tabs/newlines/repeated spaces into single spaces
+    cleaned = re.sub(r"\s+", " ", text).strip()
+    # Fix spaces accidentally inserted around punctuation, emails, and URLs by PDF readers
+    cleaned = re.sub(r"\s+([.,;!?@])", r"\1", cleaned)
+    cleaned = re.sub(r"@\s+", "@", cleaned)
+    cleaned = re.sub(r"\.\s+(com|org|net|edu|in|io|dev|ai)\b", r".\1", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*/\s*", "/", cleaned)
+    return cleaned
 
 
 # Helper: Extract plain text from an uploaded .pdf or .docx resume file
@@ -175,7 +190,7 @@ def history():
                     parsed_result = {}
 
                 parsed_reports.append({
-                    "resume": r.resume_text or "",
+                    "resume": _clean_resume_preview(r.resume_text),
                     "result": parsed_result
                 })
 

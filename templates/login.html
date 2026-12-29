@@ -14,8 +14,12 @@
 
         <!-- Submits email & password to POST /login -->
         <form method="POST">
-            <input type="email" name="email" placeholder="Enter your email" required>
-            <input type="password" name="password" placeholder="Enter your password" required>
+            <label class="form-label" for="login-email">Email</label>
+            <input id="login-email" type="email" name="email" placeholder="you@example.com" required>
+
+            <label class="form-label" for="login-password">Password</label>
+            <input id="login-password" type="password" name="password" placeholder="Enter your password" required>
+
             <button type="submit">Login</button>
         </form>
 

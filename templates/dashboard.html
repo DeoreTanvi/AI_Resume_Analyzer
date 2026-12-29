@@ -1,19 +1,33 @@
 {% extends 'base.html' %}
 {% block content %}
 
-<h2>Welcome {{ user }}</h2>
+<!-- Page title header with quick navigation to saved history -->
+<div class="page-header">
+    <div>
+        <h2>Welcome, {{ user }}</h2>
+        <p class="page-subtitle">Upload your resume or paste it below to get skill gaps, a learning roadmap, and interview prep.</p>
+    </div>
+    <a href="/history" class="btn-secondary">View History</a>
+</div>
 
 <!-- Resume upload / paste form -->
 <div class="card">
     <h3>Resume Analyzer</h3>
 
     <!-- enctype="multipart/form-data" is required to upload PDF/DOCX files -->
-    <form method="POST" enctype="multipart/form-data">
-        <textarea name="resume" placeholder="Paste your resume (optional)"></textarea>
-        <p>Or upload file (.pdf or .docx):</p>
-        <input type="file" name="file" accept=".pdf,.docx">
-        <input type="text" name="role" placeholder="What do you want to become (e.g., Backend engineer)" required>
-        <button type="submit">Analyze</button>
+    <form id="analyze-form" method="POST" enctype="multipart/form-data">
+        <label class="form-label" for="resume-text">Paste Resume Text</label>
+        <textarea id="resume-text" name="resume" placeholder="Paste your resume text here (optional if uploading a file)..."></textarea>
+
+        <label class="form-label" for="resume-file">Or Upload Resume (.pdf or .docx)</label>
+        <div class="file-upload-box">
+            <input id="resume-file" type="file" name="file" accept=".pdf,.docx">
+        </div>
+
+        <label class="form-label" for="target-role">Target Role</label>
+        <input id="target-role" type="text" name="role" placeholder="What do you want to become? (e.g., Backend Engineer)" required>
+
+        <button id="analyze-btn" type="submit">Analyze Resume</button>
     </form>
 </div>
 
@@ -21,37 +35,107 @@
 {% if result %}
 <div class="card">
     {% if result.error %}
-    <p class="error-msg">Error: {{ result.error }}</p>
+        <p class="error-msg">Error: {{ result.error }}</p>
+    {% else %}
+        {% set skills = result.get("skills", []) %}
+        {% set missing = result.get("missing_skills", []) %}
+        {% set roadmap = result.get("roadmap") or result.get("Roadmap", []) %}
+        {% set questions = result.get("interview_questions", []) %}
+        {% set total_skills = (skills | length) + (missing | length) %}
+        {% set match_pct = ((skills | length) * 100 // total_skills) if total_skills > 0 else 0 %}
+
+        <h3>Analysis Summary</h3>
+
+        <!-- Quick metrics bar -->
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Role Match</div>
+                <div class="stat-value">{{ match_pct }}%</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Relevant Skills</div>
+                <div class="stat-value">{{ skills | length }}</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Skill Gaps</div>
+                <div class="stat-value">{{ missing | length }}</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Interview Qs</div>
+                <div class="stat-value">{{ questions | length }}</div>
+            </div>
+        </div>
+
+        <!-- Two-column skill tags -->
+        <div class="two-col-grid">
+            <div>
+                <h4 class="section-title">Skills Found</h4>
+                {% if skills %}
+                    <ul class="tag-list">
+                        {% for s in skills %}
+                        <li class="tag tag-green">{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted-text">No matching skills detected for this role.</p>
+                {% endif %}
+            </div>
+
+            <div>
+                <h4 class="section-title">Missing Skills</h4>
+                {% if missing %}
+                    <ul class="tag-list">
+                        {% for s in missing %}
+                        <li class="tag tag-amber">{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted-text">No major skill gaps found.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Numbered learning roadmap -->
+        <h4 class="section-title">Learning Roadmap</h4>
+        {% if roadmap %}
+            <ol class="clean-list">
+                {% for s in roadmap %}
+                <li>{{ s }}</li>
+                {% endfor %}
+            </ol>
+        {% else %}
+            <p class="muted-text">No roadmap steps generated.</p>
+        {% endif %}
+
+        <!-- Interview questions -->
+        <h4 class="section-title">Interview Questions</h4>
+        {% if questions %}
+            <ul class="clean-list">
+                {% for s in questions %}
+                <li>{{ s }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted-text">No interview questions generated.</p>
+        {% endif %}
+
+        <div class="results-footer">
+            <a href="/history" class="btn-secondary">See All Saved Reports →</a>
+        </div>
     {% endif %}
-
-    <h3>Skills</h3>
-    <ul>
-        {% for s in result.get("skills", []) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
-
-    <h3>Missing Skills</h3>
-    <ul>
-        {% for s in result.get("missing_skills", []) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
-
-    <h3>Roadmap</h3>
-    <ul>
-        {% for s in (result.get("roadmap") or result.get("Roadmap", [])) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
-
-    <h3>Interview Questions List</h3>
-    <ul>
-        {% for s in result.get("interview_questions", []) %}
-        <li>{{ s }}</li>
-        {% endfor %}
-    </ul>
 </div>
 {% endif %}
+
+<!-- Show loading feedback while Gemini analyzes the resume -->
+<script>
+    const analyzeForm = document.getElementById("analyze-form");
+    const analyzeBtn = document.getElementById("analyze-btn");
+    if (analyzeForm && analyzeBtn) {
+        analyzeForm.addEventListener("submit", function () {
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = "Analyzing resume...";
+        });
+    }
+</script>
 
 {% endblock %}
